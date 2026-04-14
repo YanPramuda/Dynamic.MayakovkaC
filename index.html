@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ошо динамическая медитация в Москве — ежедневная утренняя практика у метро Красные Ворота. Расписание, стоимость, инструкция для первого раза, ведущие и контакты." />
+  <meta name="theme-color" content="#fff9f1" />
+  <title>Ошо динамическая медитация — Москва</title>
+  <style>
+    :root {
+      --bg: #fffaf4;
+      --bg-soft: rgba(255,255,255,.62);
+      --surface: rgba(255,255,255,.72);
+      --surface-strong: rgba(255,255,255,.86);
+      --line: rgba(26, 26, 26, .08);
+      --line-strong: rgba(26,26,26,.14);
+      --text: #131313;
+      --text-soft: rgba(19, 19, 19, .66);
+      --accent: #ff7b49;
+      --accent-2: #ffb84d;
+      --accent-3: #ffd9b8;
+      --gold: #c98d2f;
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --shadow-lg: 0 24px 80px rgba(66, 42, 8, .12);
+      --shadow-md: 0 12px 40px rgba(66, 42, 8, .08);
+      --max: 1280px;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --nav-height: 76px;
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: rgba(0,0,0,.2) transparent;
+    }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255, 205, 145, .55), transparent 24%),
+        radial-gradient(circle at 88% 12%, rgba(255, 176, 127, .46), transparent 24%),
+        radial-gradient(circle at 72% 68%, rgba(255, 217, 184, .62), transparent 20%),
+        linear-gradient(180deg, #fffdf9 0%, #fff7ee 38%, #fffaf4 100%);
+      overflow-x: hidden;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: auto;
+      width: 44rem;
+      height: 44rem;
+      border-radius: 50%;
+      filter: blur(90px);
+      z-index: -3;
+      pointer-events: none;
+      opacity: .48;
+      mix-blend-mode: multiply;
+    }
+    body::before {
+      top: -8rem;
+      right: -12rem;
+      background: radial-gradient(circle, rgba(255,185,77,.75) 0%, rgba(255,123,73,.26) 48%, transparent 70%);
+      animation: driftA 24s ease-in-out infinite alternate;
+    }
+    body::after {
+      left: -14rem;
+      top: 30vh;
+      background: radial-gradient(circle, rgba(255,218,194,.8) 0%, rgba(255,123,73,.18) 55%, transparent 72%);
+      animation: driftB 30s ease-in-out infinite alternate;
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      opacity: .06;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.9) .6px, transparent 1px),
+        radial-gradient(circle at 80% 30%, rgba(0,0,0,.3) .6px, transparent 1px),
+        radial-gradient(circle at 50% 75%, rgba(0,0,0,.22) .8px, transparent 1px);
+      background-size: 18px 18px, 22px 22px, 26px 26px;
+    }
+
+    .cursor-glow {
+      position: fixed;
+      width: 34rem;
+      height: 34rem;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+      background: radial-gradient(circle, rgba(255,255,255,.55) 0%, rgba(255,206,158,.28) 25%, rgba(255,123,73,.08) 50%, transparent 70%);
+      transform: translate(-50%, -50%);
+      filter: blur(24px);
+      opacity: .85;
+      transition: opacity .35s ease;
+    }
+
+    .progress {
+      position: fixed;
+      inset: 0 auto auto 0;
+      height: 4px;
+      width: 0;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      box-shadow: 0 2px 14px rgba(255, 123, 73, .35);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { max-width: 100%; display: block; }
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin-inline: auto;
+    }
+
+    .pill,
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .62rem .95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(19,19,19,.09);
+      background: rgba(255,255,255,.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--text-soft);
+      letter-spacing: .01em;
+      font-size: .92rem;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, .04);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      padding: .65rem 1rem;
+      background: rgba(255,255,255,.8);
+      border: 1px solid rgba(19,19,19,.08);
+      border-radius: 999px;
+      font-size: .9rem;
+      color: var(--text-soft);
+      box-shadow: 0 12px 28px rgba(0,0,0,.04);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 0 6px rgba(255, 123, 73, .1);
+    }
+
+    .section {
+      position: relative;
+      padding: 108px 0;
+    }
+    .section.compact { padding: 72px 0; }
+    .section-head {
+      display: grid;
+      gap: 18px;
+      margin-bottom: 42px;
+      max-width: 860px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: clamp(2rem, 3vw, 3.5rem);
+      line-height: .98;
+      letter-spacing: -.055em;
+      font-weight: 700;
+    }
+    .section-copy,
+    .lead {
+      margin: 0;
+      color: var(--text-soft);
+      font-size: clamp(1rem, 1.25vw, 1.14rem);
+      line-height: 1.7;
+      max-width: 72ch;
+    }
+
+    .glass,
+    .card {
+      position: relative;
+      border: 1px solid rgba(19,19,19,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.84), rgba(255,255,255,.64));
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .card::before,
+    .glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.46), transparent 30%, transparent 68%, rgba(255,255,255,.38));
+      pointer-events: none;
+      opacity: .8;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px) scale(.985);
+      transition: opacity .9s var(--ease), transform .9s var(--ease);
+      will-change: opacity, transform;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .nav-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+      padding: 14px 0 0;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: var(--nav-height);
+      padding: 12px 16px 12px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(19,19,19,.08);
+      background: rgba(255,255,255,.62);
+      box-shadow: 0 18px 60px rgba(52, 32, 6, .08);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+    .brand {
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+    .brand-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      position: relative;
+      background: radial-gradient(circle at 30% 30%, #fff 0, rgba(255,255,255,.75) 18%, rgba(255,184,77,.78) 52%, rgba(255,123,73,.96) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.9),
+        0 16px 30px rgba(255,123,73,.22);
+      overflow: hidden;
+    }
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.65);
+      opacity: .8;
+    }
+    .brand-title {
+      font-size: .98rem;
+      letter-spacing: -.03em;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-subtitle {
+      color: var(--text-soft);
+      font-size: .82rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .nav-link {
+      padding: .8rem .95rem;
+      border-radius: 999px;
+      color: var(--text-soft);
+      transition: transform .25s ease, background .25s ease, color .25s ease;
+      font-size: .92rem;
+    }
+    .nav-link:hover,
+    .nav-link.active {
+      background: rgba(255,255,255,.95);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      padding: .9rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 123, 73, .24);
+      background: linear-gradient(135deg, rgba(255,123,73,.96), rgba(255,184,77,.96));
+      color: white;
+      font-weight: 600;
+      box-shadow: 0 14px 34px rgba(255,123,73,.26);
+      transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+      white-space: nowrap;
+    }
+    .nav-cta:hover,
+    .button.primary:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 18px 42px rgba(255,123,73,.32);
+      filter: saturate(1.06);
+    }
+
+    .hero {
+      padding-top: 64px;
+      min-height: calc(100vh - 40px);
+      display: grid;
+      align-items: center;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .hero-copy {
+      position: relative;
+      padding: 20px 0;
+      display: grid;
+      gap: 26px;
+      align-content: center;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: clamp(3.4rem, 8vw, 7.25rem);
+      line-height: .92;
+      letter-spacing: -.085em;
+      font-weight: 760;
+      max-width: 10ch;
+    }
+    .hero-title .accent {
+      display: block;
+      background: linear-gradient(135deg, #ff6a38 0%, #ffb84d 55%, #f4cda7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: saturate(1.1);
+    }
+    .hero-copy .lead {
+      max-width: 60ch;
+      font-size: clamp(1.04rem, 1.28vw, 1.2rem);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .72rem;
+      padding: 1rem 1.22rem;
+      min-height: 56px;
+      border-radius: 18px;
+      border: 1px solid rgba(19,19,19,.09);
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 12px 32px rgba(0,0,0,.05);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      font-weight: 600;
+      transition: transform .28s ease, background .28s ease, border-color .28s ease, box-shadow .28s ease;
+    }
+    .button.primary {
+      border-color: rgba(255, 123, 73, .22);
+      color: white;
+      background: linear-gradient(135deg, rgba(255,123,73,1), rgba(255,184,77,.96));
+      box-shadow: 0 16px 36px rgba(255,123,73,.28);
+    }
+    .button.secondary:hover,
+    .button.ghost:hover,
+    .faq-btn:hover,
+    .price-card:hover,
+    .stage-card:hover,
+    .leader-card:hover,
+    .feature:hover,
+    .location-card:hover,
+    .timeline-card:hover,
+    .quote-card:hover,
+    .contact-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(19,19,19,.12);
+    }
+    .button.ghost {
+      background: rgba(255,255,255,.38);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .hero-panel {
+      padding: 18px;
+      display: grid;
+      gap: 18px;
+      min-height: 100%;
+      position: relative;
+      isolation: isolate;
+    }
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(255,255,255,.95), transparent 18%),
+        radial-gradient(circle at 74% 22%, rgba(255,184,77,.42), transparent 18%),
+        radial-gradient(circle at 80% 68%, rgba(255,123,73,.25), transparent 22%),
+        linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0));
+      z-index: -1;
+    }
+    .hero-visual {
+      position: relative;
+      min-height: 620px;
+      border-radius: 26px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255,255,255,.98), rgba(255,255,255,.3) 18%, transparent 36%),
+        radial-gradient(circle at 50% 100%, rgba(255,123,73,.15), transparent 40%),
+        linear-gradient(180deg, rgba(255,246,236,.92), rgba(255,238,224,.76));
+      border: 1px solid rgba(19,19,19,.06);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.85);
+    }
+    .halo {
+      position: absolute;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      filter: blur(.25px);
+      opacity: .94;
+      mix-blend-mode: screen;
+      animation: pulse 8s ease-in-out infinite;
+    }
+    .halo.one {
+      width: 28rem;
+      height: 28rem;
+      left: 50%;
+      top: 40%;
+      background: radial-gradient(circle, rgba(255,255,255,.96) 0%, rgba(255,218,190,.82) 18%, rgba(255,182,111,.34) 34%, rgba(255,123,73,.08) 55%, transparent 72%);
+    }
+    .halo.two {
+      width: 18rem;
+      height: 18rem;
+      left: 72%;
+      top: 26%;
+      animation-delay: -2.5s;
+      background: radial-gradient(circle, rgba(255,255,255,.75) 0%, rgba(255,205,145,.52) 36%, transparent 72%);
+    }
+    .halo.three {
+      width: 14rem;
+      height: 14rem;
+      left: 24%;
+      top: 68%;
+      animation-delay: -4.5s;
+      background: radial-gradient(circle, rgba(255,255,255,.62) 0%, rgba(255,123,73,.26) 44%, transparent 72%);
+    }
+    .orbits {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .orbit {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+      border: 1px solid rgba(255, 151, 103, .22);
+      animation: spin 20s linear infinite;
+    }
+    .orbit:nth-child(1) { width: 78%; height: 78%; }
+    .orbit:nth-child(2) { width: 62%; height: 62%; animation-direction: reverse; animation-duration: 16s; }
+    .orbit:nth-child(3) { width: 44%; height: 44%; animation-duration: 12s; }
+
+    .breath-waves {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 46%;
+      opacity: .92;
+    }
+    .breath-waves svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .hero-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .hero-stat {
+      padding: 16px 16px 18px;
+      border-radius: 20px;
+      border: 1px solid rgba(19,19,19,.07);
+      background: rgba(255,255,255,.6);
+      box-shadow: 0 12px 30px rgba(0,0,0,.04);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .hero-stat strong {
+      display: block;
+      font-size: 1.65rem;
+      line-height: 1;
+      letter-spacing: -.05em;
+      margin-bottom: .35rem;
+    }
+    .hero-stat span {
+      color: var(--text-soft);
+      font-size: .95rem;
+      line-height: 1.55;
+    }
+
+    .floating-chip {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .78rem 1rem;
+      border-radius: 18px;
+      border: 1px solid rgba(19,19,19,.08);
+      background: rgba(255,255,255,.68);
+      box-shadow: 0 16px 34px rgba(46, 24, 0, .08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: var(--text-soft);
+      font-size: .93rem;
+      animation: float 7.5s ease-in-out infinite;
+    }
+    .floating-chip::before {
+      content: "";
+      width: .62rem;
+      height: .62rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 0 6px rgba(255, 123, 73, .08);
+    }
+    .chip-a { left: 22px; top: 22px; }
+    .chip-b { right: 24px; top: 88px; animation-delay: -2s; }
+    .chip-c { left: 20px; bottom: 24px; animation-delay: -3.3s; }
+    .chip-d { right: 18px; bottom: 34px; animation-delay: -5s; }
+
+    .marquee {
+      padding-top: 18px;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 14px;
+      animation: marquee 26s linear infinite;
+    }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+
+    .trust-grid,
+    .feature-grid,
+    .price-grid,
+    .leader-grid,
+    .quote-grid,
+    .contact-grid,
+    .tl-grid,
+    .timeline-grid,
+    .location-grid {
+      display: grid;
+      gap: 16px;
+    }
+    .trust-grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .trust-item,
+    .feature,
+    .quote-card,
+    .contact-card,
+    .timeline-card,
+    .location-card,
+    .price-card,
+    .leader-card {
+      padding: 20px;
+      transition: transform .32s var(--ease), box-shadow .32s var(--ease), border-color .32s var(--ease), background .32s var(--ease);
+    }
+    .trust-item {
+      border-radius: 22px;
+      border: 1px solid rgba(19,19,19,.07);
+      background: rgba(255,255,255,.62);
+      box-shadow: 0 12px 32px rgba(0,0,0,.04);
+      min-height: 122px;
+    }
+    .trust-item strong,
+    .feature strong,
+    .timeline-card strong,
+    .location-card strong,
+    .price-card strong,
+    .leader-card strong {
+      display: block;
+      font-size: 1.14rem;
+      line-height: 1.2;
+      letter-spacing: -.03em;
+      margin-bottom: .35rem;
+    }
+    .trust-item strong {
+      font-size: 1.6rem;
+      margin-bottom: .55rem;
+      letter-spacing: -.06em;
+    }
+    .trust-item span,
+    .feature p,
+    .timeline-card p,
+    .location-card p,
+    .price-card p,
+    .leader-card p,
+    .quote-card p,
+    .contact-card p {
+      margin: 0;
+      color: var(--text-soft);
+      line-height: 1.65;
+      font-size: .98rem;
+    }
+
+    .tl-grid {
+      grid-template-columns: 1.2fr .8fr;
+      align-items: start;
+    }
+    .tl-left,
+    .tl-right {
+      padding: 22px;
+    }
+    .tl-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .tl-item {
+      padding: 18px;
+      border-radius: 20px;
+      border: 1px solid rgba(19,19,19,.07);
+      background: rgba(255,255,255,.6);
+      transition: transform .28s ease, border-color .28s ease, background .28s ease;
+    }
+    .tl-item:hover {
+      transform: translateX(6px);
+      border-color: rgba(255,123,73,.16);
+      background: rgba(255,255,255,.88);
+    }
+    .tl-item small {
+      display: block;
+      margin-bottom: .45rem;
+      color: var(--gold);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-size: .74rem;
+      font-weight: 700;
+    }
+    .tl-item strong {
+      font-size: 1.12rem;
+      margin-bottom: .35rem;
+    }
+    .tl-right {
+      position: sticky;
+      top: calc(var(--nav-height) + 36px);
+      min-height: 480px;
+      overflow: hidden;
+    }
+    .rotating-word {
+      display: inline-grid;
+      grid-auto-flow: row;
+      min-height: 1.3em;
+    }
+    .rotating-word span {
+      grid-area: 1 / 1;
+      opacity: 0;
+      transform: translateY(.55em) scale(.98);
+      transition: opacity .55s ease, transform .55s ease;
+      color: var(--accent);
+    }
+    .rotating-word span.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .feature-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .feature {
+      padding: 22px;
+      min-height: 200px;
+    }
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, rgba(255,123,73,.16), rgba(255,184,77,.2));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+    }
+
+    .stage-shell {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .stage-list {
+      display: grid;
+      gap: 14px;
+    }
+    .stage-card {
+      padding: 18px 18px 20px;
+      border-radius: 24px;
+      border: 1px solid rgba(19,19,19,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.86), rgba(255,255,255,.62));
+      box-shadow: 0 14px 32px rgba(0,0,0,.05);
+      cursor: pointer;
+      transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease), background .3s var(--ease);
+    }
+    .stage-card.active {
+      border-color: rgba(255,123,73,.22);
+      background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,247,240,.92));
+      box-shadow: 0 20px 44px rgba(255,123,73,.12);
+    }
+    .stage-top {
+      display: flex;
+      gap: 14px;
+      align-items: start;
+      justify-content: space-between;
+    }
+    .stage-num {
+      font-size: .78rem;
+      color: var(--gold);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .stage-title {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      letter-spacing: -.04em;
+      line-height: 1.06;
+    }
+    .stage-card p,
+    .stage-detail p,
+    .stage-detail li,
+    .location-extra li,
+    .faq-answer p,
+    .footer-note,
+    .footer-links {
+      color: var(--text-soft);
+      line-height: 1.72;
+      margin: 0;
+      font-size: .98rem;
+    }
+    .stage-badge {
+      min-width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      letter-spacing: -.03em;
+      background: linear-gradient(135deg, rgba(255,123,73,.16), rgba(255,184,77,.24));
+      color: #8d4a18;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+    }
+    .stage-detail {
+      padding: 26px;
+      min-height: 100%;
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+    .stage-visual {
+      height: 240px;
+      border-radius: 24px;
+      border: 1px solid rgba(19,19,19,.07);
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.95), transparent 20%),
+        radial-gradient(circle at 70% 30%, rgba(255,208,170,.56), transparent 26%),
+        radial-gradient(circle at 50% 74%, rgba(255,123,73,.18), transparent 32%),
+        linear-gradient(180deg, rgba(255,249,243,.9), rgba(255,235,218,.8));
+    }
+    .stage-visual svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .detail-title {
+      margin: 0;
+      font-size: clamp(1.8rem, 2.7vw, 2.6rem);
+      line-height: .95;
+      letter-spacing: -.06em;
+    }
+    .detail-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .detail-list {
+      display: grid;
+      gap: 10px;
+      padding: 0;
+      list-style: none;
+      margin: 0;
+    }
+    .detail-list li {
+      position: relative;
+      padding-left: 1.05rem;
+    }
+    .detail-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .6rem;
+      width: .45rem;
+      height: .45rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .timeline-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .price-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      align-items: stretch;
+    }
+    .price-card {
+      display: grid;
+      gap: 10px;
+      min-height: 100%;
+    }
+    .price-card.featured {
+      background: linear-gradient(180deg, rgba(255,255,255,.94), rgba(255,244,231,.9));
+      border-color: rgba(255,123,73,.18);
+      transform: translateY(-10px);
+      box-shadow: 0 22px 48px rgba(255,123,73,.14);
+    }
+    .price-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: start;
+    }
+    .price-value {
+      font-size: clamp(1.75rem, 2.4vw, 2.3rem);
+      line-height: .96;
+      letter-spacing: -.06em;
+      font-weight: 760;
+      margin: 0;
+    }
+    .price-note {
+      font-size: .84rem;
+      color: var(--gold);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .price-card ul {
+      list-style: none;
+      margin: 4px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .price-card li {
+      position: relative;
+      padding-left: 1rem;
+      color: var(--text-soft);
+      line-height: 1.55;
+      font-size: .95rem;
+    }
+    .price-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .58rem;
+      width: .45rem;
+      height: .45rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .location-grid {
+      grid-template-columns: 1.05fr .95fr;
+      align-items: stretch;
+    }
+    .location-card {
+      padding: 24px;
+      min-height: 100%;
+    }
+    .location-map {
+      min-height: 360px;
+      position: relative;
+      overflow: hidden;
+      padding: 0;
+      background:
+        radial-gradient(circle at 20% 12%, rgba(255,255,255,.95), transparent 14%),
+        linear-gradient(180deg, rgba(255,248,238,.9), rgba(255,236,220,.88));
+    }
+    .map-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(196, 137, 76, .12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(196, 137, 76, .12) 1px, transparent 1px);
+      background-size: 54px 54px;
+      opacity: .55;
+    }
+    .route-line {
+      position: absolute;
+      inset: 18% 20% 20% 16%;
+      border-radius: 34px;
+      border: 2px dashed rgba(255,123,73,.36);
+      clip-path: polygon(0 44%, 28% 44%, 28% 28%, 68% 28%, 68% 64%, 100% 64%, 100% 76%, 0 76%);
+      animation: pulseLine 4s ease-in-out infinite;
+    }
+    .map-pin,
+    .map-stop {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      padding: 12px 14px;
+      border: 1px solid rgba(19,19,19,.08);
+      background: rgba(255,255,255,.84);
+      box-shadow: 0 16px 32px rgba(0,0,0,.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-size: .92rem;
+      color: var(--text-soft);
+    }
+    .map-stop { left: 14%; top: 67%; }
+    .map-pin { right: 16%; top: 22%; }
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 0 12px rgba(255,123,73,.12), 0 0 28px rgba(255,123,73,.22);
+    }
+    .location-extra {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+      margin: 16px 0 0;
+    }
+    .location-extra li {
+      position: relative;
+      padding-left: 1rem;
+    }
+    .location-extra li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .65rem;
+      width: .42rem;
+      height: .42rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .leader-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .leader-card {
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+      min-height: 100%;
+    }
+    .leader-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -10% -35% auto;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,184,77,.16), transparent 62%);
+      pointer-events: none;
+    }
+    .leader-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+    .leader-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(255,123,73,.16), rgba(255,184,77,.24));
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #8d4a18;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.78);
+    }
+    .leader-meta {
+      display: grid;
+      gap: 6px;
+    }
+    .leader-meta small {
+      color: var(--gold);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-size: .74rem;
+      font-weight: 700;
+    }
+    .leader-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .quote-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .quote-card {
+      min-height: 100%;
+    }
+    .quote-card strong {
+      display: block;
+      margin-bottom: .6rem;
+      font-size: 1.06rem;
+      letter-spacing: -.03em;
+    }
+
+    .faq-shell {
+      display: grid;
+      gap: 14px;
+    }
+    .faq-item {
+      border-radius: 24px;
+      border: 1px solid rgba(19,19,19,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.84), rgba(255,255,255,.66));
+      box-shadow: 0 14px 30px rgba(0,0,0,.05);
+      overflow: hidden;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      transition: box-shadow .3s ease, border-color .3s ease, transform .3s ease;
+    }
+    .faq-item.open {
+      border-color: rgba(255,123,73,.18);
+      box-shadow: 0 22px 42px rgba(255,123,73,.1);
+    }
+    .faq-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 22px 24px;
+      background: transparent;
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+    }
+    .faq-btn span:first-child {
+      font-size: 1.08rem;
+      font-weight: 620;
+      line-height: 1.38;
+      letter-spacing: -.025em;
+    }
+    .faq-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(255,123,73,.12), rgba(255,184,77,.16));
+      color: #8d4a18;
+      flex-shrink: 0;
+      transition: transform .3s ease;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .34s ease;
+    }
+    .faq-item.open .faq-answer { grid-template-rows: 1fr; }
+    .faq-answer > div {
+      overflow: hidden;
+      padding: 0 24px 22px;
+    }
+
+    .contact-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .final-cta {
+      padding: 28px;
+      display: grid;
+      gap: 22px;
+      align-items: center;
+      grid-template-columns: 1.1fr .9fr;
+    }
+    .final-title {
+      margin: 0;
+      font-size: clamp(2.2rem, 3.8vw, 4.1rem);
+      line-height: .95;
+      letter-spacing: -.065em;
+      max-width: 14ch;
+    }
+    .final-side {
+      display: grid;
+      gap: 16px;
+      justify-items: start;
+    }
+
+    footer {
+      padding: 34px 0 54px;
+    }
+    .footer-shell {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-start;
+      padding-top: 16px;
+      border-top: 1px solid rgba(19,19,19,.08);
+    }
+    .footer-note {
+      max-width: 70ch;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .mobile-menu {
+      display: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      border: 1px solid rgba(19,19,19,.08);
+      background: rgba(255,255,255,.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      position: relative;
+    }
+    .mobile-menu span,
+    .mobile-menu::before,
+    .mobile-menu::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      width: 20px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 999px;
+      transform: translateX(-50%);
+      transition: transform .3s ease, top .3s ease, opacity .3s ease;
+    }
+    .mobile-menu span { top: 23px; }
+    .mobile-menu::before { top: 17px; }
+    .mobile-menu::after { top: 29px; }
+    .mobile-menu.open span { opacity: 0; }
+    .mobile-menu.open::before { top: 23px; transform: translateX(-50%) rotate(45deg); }
+    .mobile-menu.open::after { top: 23px; transform: translateX(-50%) rotate(-45deg); }
+
+    @keyframes driftA { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(-6rem, 2rem, 0) scale(1.1); } }
+    @keyframes driftB { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(8rem, -3rem, 0) scale(1.08); } }
+    @keyframes pulse { 0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: .92; } 50% { transform: translate(-50%, -50%) scale(1.06); opacity: 1; } }
+    @keyframes spin { from { transform: translate(-50%, -50%) rotate(0); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+    @keyframes float { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+    @keyframes pulseLine { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    @media (max-width: 1160px) {
+      .hero-grid,
+      .stage-shell,
+      .location-grid,
+      .final-cta,
+      .tl-grid { grid-template-columns: 1fr; }
+      .hero-panel { min-height: auto; }
+      .hero-visual { min-height: 520px; }
+      .trust-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .price-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .timeline-grid,
+      .feature-grid,
+      .leader-grid,
+      .quote-grid,
+      .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tl-right { position: relative; top: auto; min-height: auto; }
+    }
+
+    @media (max-width: 920px) {
+      .nav { border-radius: 28px; align-items: center; }
+      .mobile-menu { display: inline-block; }
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 12px);
+        left: 0;
+        right: 0;
+        padding: 14px;
+        border-radius: 26px;
+        background: rgba(255,255,255,.82);
+        border: 1px solid rgba(19,19,19,.08);
+        box-shadow: 0 24px 60px rgba(40, 24, 2, .12);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-links.open { display: flex; }
+      .nav-link { width: 100%; text-align: center; }
+      .nav-cta { display: none; }
+      .hero-title { max-width: 11ch; }
+    }
+
+    @media (max-width: 720px) {
+      .section { padding: 84px 0; }
+      .hero { min-height: auto; padding-top: 32px; }
+      .hero-copy { gap: 20px; }
+      .hero-title { font-size: clamp(3rem, 16vw, 4.8rem); }
+      .hero-visual { min-height: 440px; }
+      .trust-grid,
+      .feature-grid,
+      .timeline-grid,
+      .leader-grid,
+      .quote-grid,
+      .contact-grid,
+      .price-grid { grid-template-columns: 1fr; }
+      .hero-stat-grid { grid-template-columns: 1fr 1fr; }
+      .final-title { max-width: none; }
+      .button { width: 100%; }
+      .hero-actions { display: grid; }
+      .hero-actions > * { width: 100%; }
+      .chip-b,
+      .chip-d { right: 12px; }
+      .chip-a,
+      .chip-c { left: 12px; }
+      .location-map { min-height: 300px; }
+    }
+
+    @media (max-width: 540px) {
+      .container { width: min(calc(100% - 20px), var(--max)); }
+      .hero-panel,
+      .leader-card,
+      .contact-card,
+      .price-card,
+      .location-card,
+      .feature,
+      .timeline-card,
+      .quote-card,
+      .trust-item,
+      .stage-detail,
+      .tl-left,
+      .tl-right,
+      .final-cta { padding: 18px; }
+      .hero-stat-grid { grid-template-columns: 1fr; }
+      .floating-chip { font-size: .84rem; padding: .68rem .86rem; }
+      .nav { min-height: 68px; padding-inline: 12px; }
+      .brand-title { font-size: .9rem; }
+      .brand-subtitle { font-size: .76rem; }
+      .stage-card { padding: 16px; }
+      .faq-btn { padding: 18px; }
+      .faq-answer > div { padding: 0 18px 18px; }
+      .hero-visual { min-height: 400px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <div class="container nav-wrap">
+    <header class="nav glass" aria-label="Основная навигация">
+      <a class="brand" href="#top" aria-label="На главную">
+        <div class="brand-top">
+          <div class="brand-mark" aria-hidden="true"></div>
+          <div>
+            <div class="brand-title">Ошо динамическая медитация</div>
+            <div class="brand-subtitle">Москва · Красные Ворота · ежедневно</div>
+          </div>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a class="nav-link" href="#about">О практике</a>
+        <a class="nav-link" href="#stages">5 стадий</a>
+        <a class="nav-link" href="#first-time">Первый раз</a>
+        <a class="nav-link" href="#schedule">Расписание и стоимость</a>
+        <a class="nav-link" href="#place">Место</a>
+        <a class="nav-link" href="#leaders">Ведущие</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:10px;">
+        <a class="nav-cta" href="https://vk.me/oshodinamika" target="_blank" rel="noreferrer">Записаться</a>
+        <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+      </div>
+    </header>
+  </div>
+
+  <main id="top">
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Бывшая «Динамика на Маяковке» · сейчас у Красных Ворот</span>
+
+          <h1 class="hero-title">
+            Ошо динамическая
+            <span class="accent">медитация в Москве</span>
+          </h1>
+
+          <p class="lead">
+            Ежедневная утренняя практика для тех, кто хочет войти в день через <strong>дыхание</strong>, <strong>освобождение</strong>, <strong>свидетельствование</strong> и <strong>празднование</strong>. Один час. Пять стадий. Трое ведущих. Живое поле более десяти лет.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button primary" href="https://vk.me/oshodinamika" target="_blank" rel="noreferrer">Записаться на ближайшую практику</a>
+            <a class="button secondary" href="#first-time">Как проходит первый раз</a>
+            <a class="button ghost" href="#schedule">Расписание и стоимость</a>
+          </div>
+
+          <div class="hero-meta">
+            <span class="pill">Каждый день · даже 1 января</span>
+            <span class="pill">07:30–08:40</span>
+            <span class="pill">1 час + вводный инструктаж</span>
+            <span class="pill">Новичкам можно</span>
+          </div>
+
+          <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+              <span class="tag">дыши</span><span class="tag">выражай</span><span class="tag">освобождай</span><span class="tag">наблюдай</span><span class="tag">празднуй</span>
+              <span class="tag">дыши</span><span class="tag">выражай</span><span class="tag">освобождай</span><span class="tag">наблюдай</span><span class="tag">празднуй</span>
+              <span class="tag">дыши</span><span class="tag">выражай</span><span class="tag">освобождай</span><span class="tag">наблюдай</span><span class="tag">празднуй</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-panel glass reveal">
+          <div class="hero-visual" aria-hidden="true">
+            <div class="halo one"></div>
+            <div class="halo two"></div>
+            <div class="halo three"></div>
+
+            <div class="orbits">
+              <div class="orbit"></div>
+              <div class="orbit"></div>
+              <div class="orbit"></div>
+            </div>
+
+            <div class="floating-chip chip-a">Ежедневно · 7:30</div>
+            <div class="floating-chip chip-b">Красные Ворота · 2 минуты</div>
+            <div class="floating-chip chip-c">5 стадий · 1 час</div>
+            <div class="floating-chip chip-d">Пустой желудок · свободная одежда</div>
+
+            <div class="breath-waves">
+              <svg viewBox="0 0 800 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="waveStroke" x1="0" y1="0" x2="800" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FF8B56" stop-opacity="0.18"/>
+                    <stop offset="0.52" stop-color="#FFB84D" stop-opacity="0.62"/>
+                    <stop offset="1" stop-color="#FF7B49" stop-opacity="0.24"/>
+                  </linearGradient>
+                </defs>
+                <path d="M-40 300C25 260 76 250 132 266C192 283 238 329 298 334C360 339 391 296 444 280C510 260 560 282 621 301C680 319 736 319 840 266" stroke="url(#waveStroke)" stroke-width="18" stroke-linecap="round"/>
+                <path d="M-20 250C52 205 103 194 153 215C207 238 242 282 303 291C365 300 408 247 460 229C523 207 570 229 632 253C694 277 747 281 835 223" stroke="url(#waveStroke)" stroke-width="10" stroke-linecap="round" opacity="0.7"/>
+                <path d="M-20 360C61 332 120 342 170 360C228 380 269 407 338 405C402 403 437 372 489 354C560 329 621 343 689 365C742 382 785 387 834 374" stroke="url(#waveStroke)" stroke-width="7" stroke-linecap="round" opacity="0.52"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="hero-stat-grid">
+            <div class="hero-stat">
+              <strong>10+ лет</strong>
+              <span>живой практики и удержания группы в Москве</span>
+            </div>
+            <div class="hero-stat">
+              <strong>3 ведущих</strong>
+              <span>с разным качеством присутствия и общим полем</span>
+            </div>
+            <div class="hero-stat">
+              <strong>21 день</strong>
+              <span>рекомендуемый марафон, чтобы узнать технику глубже</span>
+            </div>
+            <div class="hero-stat">
+              <strong>1 час</strong>
+              <span>от интенсивного дыхания к тишине и празднованию</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section compact">
+      <div class="container trust-grid reveal">
+        <div class="trust-item glass"><strong>07:30</strong><span>начало практики ежедневно</span></div>
+        <div class="trust-item glass"><strong>07:20</strong><span>время прихода, если вы впервые</span></div>
+        <div class="trust-item glass"><strong>600 ₽</strong><span>разовое посещение</span></div>
+        <div class="trust-item glass"><strong>21 день</strong><span>классический формат для глубокого знакомства</span></div>
+        <div class="trust-item glass"><strong>5 стадий</strong><span>дыхание · катарсис · ХУ · стоп · празднование</span></div>
+        <div class="trust-item glass"><strong>центр Москвы</strong><span>Красные Ворота, 2 минуты от метро</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">О практике</span>
+          <h2 class="section-title">Сильная городская медитация для современного человека</h2>
+          <p class="section-copy">
+            Ошо динамическая медитация создана как активный путь к тишине. Она начинается не с попытки сразу успокоить ум, а с тотального включения тела, дыхания и энергии. Так напряжение, подавленные импульсы и накопленная внутреняя теснота получают выход, а за ними начинает проступать свидетельствование.
+          </p>
+        </div>
+
+        <div class="tl-grid reveal">
+          <div class="tl-left glass">
+            <strong style="font-size:1.35rem;letter-spacing:-.04em;display:block;">TL;DR</strong>
+            <div class="tl-list">
+              <div class="tl-item">
+                <small>что это</small>
+                <strong>Часовая активная медитация в пяти стадиях</strong>
+                <p>Дыхание, выражение, звук, неподвижность и празднование собраны в одну цельную дугу.</p>
+              </div>
+              <div class="tl-item">
+                <small>кому подходит</small>
+                <strong>Тем, кто устал жить только в голове</strong>
+                <p>Практика особенно откликается тем, кто много держит внутри и хочет перейти от внутреннего шума к ясности.</p>
+              </div>
+              <div class="tl-item">
+                <small>как зайти</small>
+                <strong>Новичок может прийти сразу</strong>
+                <p>Первый раз достаточно прийти к 7:20, быть в свободной одежде и получить короткий инструктаж на месте.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-right glass">
+            <span class="eyebrow" style="width:max-content;">Подход 2026</span>
+            <h3 class="detail-title" style="margin-top:14px;">Сайт говорит ясно.<br>Поле ощущается глубоко.<br><span style="color:var(--accent);">Действие близко.</span></h3>
+            <p class="section-copy" style="margin-top:8px;">
+              Человек должен быстро понять суть, почувствовать атмосферу и без трения перейти к записи. Поэтому здесь соединены краткость, типографическая выразительность, стеклянная глубина, мягкие motion-акценты и ясная карта входа.
+            </p>
+            <div class="detail-meta" style="margin-top:10px;">
+              <span class="pill">светлая эстетика</span>
+              <span class="pill">кинетическая типографика</span>
+              <span class="pill">glass + depth</span>
+              <span class="pill">TL;DR-логика</span>
+            </div>
+            <div style="margin-top:auto;padding-top:18px;">
+              <strong style="font-size:1.1rem;letter-spacing:-.03em;display:block;margin-bottom:.55rem;">Сейчас на экране</strong>
+              <p>Практика, которая <span class="rotating-word" aria-live="polite"><span class="active">дышит</span><span>выражает</span><span>освобождает</span><span>останавливает</span><span>празднует</span></span>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-grid" style="margin-top:18px;">
+          <article class="feature glass reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3C14.8 6.4 16.2 9.25 16.2 11.55C16.2 14.7 14.3 17 12 17C9.7 17 7.8 14.7 7.8 11.55C7.8 9.25 9.2 6.4 12 3Z" stroke="#8D4A18" stroke-width="1.6"/><path d="M12 17V21" stroke="#8D4A18" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <strong>Через тело — к тишине</strong>
+            <p>Сначала энергия пробуждается и движется, потом внутреннее пространство начинает раскрываться глубже и чище.</p>
+          </article>
+          <article class="feature glass reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7" stroke="#8D4A18" stroke-width="1.6"/><circle cx="12" cy="12" r="2" fill="#8D4A18"/></svg>
+            </div>
+            <strong>Индивидуальный опыт в общем поле</strong>
+            <p>Практика групповая, но процесс у каждого свой. Глаза лучше держать закрытыми и не смотреть по сторонам.</p>
+          </article>
+          <article class="feature glass reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 16C6 12 8.5 10 12 10C15.5 10 18 12 20 16" stroke="#8D4A18" stroke-width="1.6" stroke-linecap="round"/><path d="M4 8C6 12 8.5 14 12 14C15.5 14 18 12 20 8" stroke="#8D4A18" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <strong>Не про идеальность, а про тотальность</strong>
+            <p>Не нужно уметь “медитировать правильно”. Важнее искренность, включённость, готовность быть присутствующим в каждом этапе.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stages">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Пять стадий</span>
+          <h2 class="section-title">Не теория, а дуга переживания</h2>
+          <p class="section-copy">Нажми на любую стадию. Справа откроется её смысл, фокус внимания и ключ к тому, как проживать её глубже.</p>
+        </div>
+
+        <div class="stage-shell reveal">
+          <div class="stage-list" id="stageList">
+            <article class="stage-card active" data-stage="0">
+              <div class="stage-top">
+                <div>
+                  <div class="stage-num">стадия 1</div>
+                  <h3 class="stage-title">Дыхание</h3>
+                  <p>Быстрое, глубокое, хаотичное дыхание через нос. Взламывает инерцию и будит внутреннюю энергию.</p>
+                </div>
+                <div class="stage-badge">01</div>
+              </div>
+            </article>
+            <article class="stage-card" data-stage="1">
+              <div class="stage-top">
+                <div>
+                  <div class="stage-num">стадия 2</div>
+                  <h3 class="stage-title">Катарсис</h3>
+                  <p>Разрешение телу, чувствам, голосу и энергии выразить всё, что было удержано и заперто.</p>
+                </div>
+                <div class="stage-badge">02</div>
+              </div>
+            </article>
+            <article class="stage-card" data-stage="2">
+              <div class="stage-top">
+                <div>
+                  <div class="stage-num">стадия 3</div>
+                  <h3 class="stage-title">ХУ</h3>
+                  <p>Прыжки с мантрой, ударяющей в центр. Энергия собирается вертикально и становится более сфокусированной.</p>
+                </div>
+                <div class="stage-badge">03</div>
+              </div>
+            </article>
+            <article class="stage-card" data-stage="3">
+              <div class="stage-top">
+                <div>
+                  <div class="stage-num">стадия 4</div>
+                  <h3 class="stage-title">Стоп</h3>
+                  <p>Полная неподвижность. Никаких поправок, никакого выражения. Только свидетельствование всего, что есть.</p>
+                </div>
+                <div class="stage-badge">04</div>
+              </div>
+            </article>
+            <article class="stage-card" data-stage="4">
+              <div class="stage-top">
+                <div>
+                  <div class="stage-num">стадия 5</div>
+                  <h3 class="stage-title">Празднование</h3>
+                  <p>Танец благодарности и интеграции. Жизнь возвращается в тело иначе — свободнее, мягче, ярче.</p>
+                </div>
+                <div class="stage-badge">05</div>
+              </div>
+            </article>
+          </div>
+
+          <aside class="stage-detail glass" id="stageDetail">
+            <div class="stage-visual" id="stageVisual" aria-hidden="true"></div>
+            <span class="eyebrow" id="detailEyebrow">стадия 1 · дыхание</span>
+            <h3 class="detail-title" id="detailTitle">Разбудить энергию</h3>
+            <p id="detailText" class="section-copy">Первый этап нужен не для красивого дыхания, а для тотального включения. Чем живее дыхание, тем быстрее трескается привычная внутренняя броня.</p>
+            <div class="detail-meta" id="detailMeta"></div>
+            <ul class="detail-list" id="detailList"></ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="first-time">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Первый раз</span>
+          <h2 class="section-title">Как подготовиться, чтобы зайти мягко и точно</h2>
+          <p class="section-copy">Сильный первый опыт начинается с простых вещей. Здесь важна не героика, а ясность, бережность и готовность быть с собой глубже.</p>
+        </div>
+
+        <div class="timeline-grid">
+          <article class="timeline-card glass reveal">
+            <strong>1. Приди раньше</strong>
+            <p>Если ты идёшь впервые, лучше быть на месте к <strong>7:20</strong>. Этого времени достаточно, чтобы услышать инструктаж и спокойно войти в пространство.</p>
+          </article>
+          <article class="timeline-card glass reveal">
+            <strong>2. Оденься свободно</strong>
+            <p>Удобная одежда, в которой можно активно двигаться, дышать, прыгать и при этом не отвлекаться на тело.</p>
+          </article>
+          <article class="timeline-card glass reveal">
+            <strong>3. Не ешь плотно</strong>
+            <p>Лучше приходить на пустой желудок или после очень лёгкого перекуса. Утренняя динамика лучше проживается в лёгкости.</p>
+          </article>
+          <article class="timeline-card glass reveal">
+            <strong>4. Закрой глаза</strong>
+            <p>Практика индивидуальна. Смысл не в том, чтобы смотреть, как делают другие, а в том, чтобы идти в свой собственный внутренний процесс.</p>
+          </article>
+          <article class="timeline-card glass reveal">
+            <strong>5. Возьми повязку</strong>
+            <p>Повязка на глаза усиливает внутреннее погружение. Также возьми воду и заранее выключи телефон.</p>
+          </article>
+          <article class="timeline-card glass reveal">
+            <strong>6. Позволь себе не уметь</strong>
+            <p>Не нужно быть опытным. На первом визите достаточно слушать инструкции, идти шаг за шагом и не форсировать процесс.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="schedule">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Расписание и стоимость</span>
+          <h2 class="section-title">Ежедневный ритм, в который легко войти</h2>
+          <p class="section-copy">Практика проходит каждый день утром. Разовое посещение помогает почувствовать метод, а последовательная серия раскрывает технику намного глубже.</p>
+        </div>
+
+        <div class="feature-grid" style="margin-bottom:16px;">
+          <article class="feature glass reveal">
+            <div class="feature-icon" aria-hidden="true">⏰</div>
+            <strong>Каждый день</strong>
+            <p>Даже 1 января. Начало в <strong>07:30</strong>, завершение в <strong>08:40</strong>.</p>
+          </article>
+          <article class="feature glass reveal">
+            <div class="feature-icon" aria-hidden="true">🌅</div>
+            <strong>Утренний формат</strong>
+            <p>Именно утром динамика особенно естественно переводит сонное тело и ум в живое присутствие.</p>
+          </article>
+          <article class="feature glass reveal">
+            <div class="feature-icon" aria-hidden="true">🌀</div>
+            <strong>21 день — ключевой порог</strong>
+            <p>Классический марафон помогает понять, насколько техника действительно твоя и что она открывает в глубину.</p>
+          </article>
+        </div>
+
+        <div class="price-grid">
+          <article class="price-card glass reveal">
+            <div class="price-top">
+              <div>
+                <strong>Разовое занятие</strong>
+                <p>Для первого знакомства и живого ощущения метода.</p>
+              </div>
+              <span class="price-note">старт</span>
+            </div>
+            <p class="price-value">600 ₽</p>
+            <ul>
+              <li>Оптимально для первого визита</li>
+              <li>Подходит, если хочешь почувствовать атмосферу</li>
+            </ul>
+          </article>
+
+          <article class="price-card glass reveal">
+            <div class="price-top">
+              <div>
+                <strong>10 дней подряд</strong>
+                <p>Вход в ритм и сборка начального опыта.</p>
+              </div>
+              <span class="price-note">ритм</span>
+            </div>
+            <p class="price-value">3500 ₽</p>
+            <ul>
+              <li>Даёт телу привыкнуть к последовательности</li>
+              <li>Хороший переход от разовых визитов к серии</li>
+            </ul>
+          </article>
+
+          <article class="price-card glass featured reveal">
+            <div class="price-top">
+              <div>
+                <strong>21 день подряд</strong>
+                <p>Классический марафон Ошо для глубокой проверки метода на себе.</p>
+              </div>
+              <span class="price-note">главный выбор</span>
+            </div>
+            <p class="price-value">5500 ₽</p>
+            <ul>
+              <li>Лучший формат, чтобы почувствовать трансформацию</li>
+              <li>Даёт не впечатление, а накопленный опыт</li>
+              <li>Хорошо подходит тем, кто хочет идти глубже</li>
+            </ul>
+          </article>
+
+          <article class="price-card glass reveal">
+            <div class="price-top">
+              <div>
+                <strong>30 дней подряд</strong>
+                <p>Для устойчивого закрепления практики в жизни.</p>
+              </div>
+              <span class="price-note">углубление</span>
+            </div>
+            <p class="price-value">6000 ₽</p>
+            <ul>
+              <li>Формирует привычку жить с практикой ежедневно</li>
+              <li>Подходит тем, кто хочет не прерывать поток</li>
+            </ul>
+          </article>
+
+          <article class="price-card glass reveal">
+            <div class="price-top">
+              <div>
+                <strong>Длинные абонементы</strong>
+                <p>Для тех, кто хочет закрепить практику как опору.</p>
+              </div>
+              <span class="price-note">основа</span>
+            </div>
+            <p class="price-value">90 дней — 12000 ₽<br><span style="font-size:1.1rem;letter-spacing:-.02em;line-height:1.4;">180 дней — 20500 ₽</span></p>
+            <ul>
+              <li>2 практики — 800 ₽</li>
+              <li>Удобно для долгой регулярности</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="place">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Место</span>
+          <h2 class="section-title">Сейчас практика у Красных Ворот</h2>
+          <p class="section-copy">Лендинг уже собран под актуальную точку в центре Москвы. Старую локацию на Новокузнецкой мы убрали из основной структуры, сохранив только историческое упоминание о прошлом пути группы.</p>
+        </div>
+
+        <div class="location-grid">
+          <article class="location-card glass reveal">
+            <strong>Адрес</strong>
+            <p style="font-size:1.14rem;color:var(--text);margin:.35rem 0 1rem;line-height:1.5;">Москва, Мясницкий проезд, 2/1<br>м. Красные Ворота</p>
+            <ul class="location-extra">
+              <li>Пешком около 2 минут от метро</li>
+              <li>Утренний формат ежедневно: 07:30–08:40</li>
+              <li>Если первый раз — приходи к 07:20</li>
+              <li>Запись и уточнения лучше сделать заранее</li>
+            </ul>
+            <div class="hero-actions" style="margin-top:18px;">
+              <a class="button primary" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%9C%D1%8F%D1%81%D0%BD%D0%B8%D1%86%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%B7%D0%B4%2C%202%2F1" target="_blank" rel="noreferrer">Открыть карту</a>
+              <a class="button secondary" href="https://vk.me/oshodinamika" target="_blank" rel="noreferrer">Уточнить детали</a>
+            </div>
+          </article>
+
+          <article class="location-map glass reveal" aria-label="Схематичное расположение площадки">
+            <div class="map-grid"></div>
+            <div class="route-line"></div>
+            <div class="map-stop">м. Красные Ворота</div>
+            <div class="map-pin">
+              <div class="pin-dot" style="margin-bottom:10px;"></div>
+              Мясницкий проезд, 2/1
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="leaders">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Ведущие</span>
+          <h2 class="section-title">Три проводника. Одно поле. Много лет живой практики.</h2>
+          <p class="section-copy">Ниже — аккуратно собранные карточки под текущую версию сайта. Когда у тебя будут живые ответы ведущих, сюда легко встроятся их личные голоса, история пути и нюансы удержания пространства.</p>
+        </div>
+
+        <div class="leader-grid">
+          <article class="leader-card glass reveal">
+            <div class="leader-top">
+              <div class="leader-meta">
+                <small>проводник</small>
+                <strong>Виктор</strong>
+              </div>
+              <div class="leader-badge">В</div>
+            </div>
+            <p>Виктор — один из тех, кто помогает группе входить в практику точно, без излишней драматизации и без потери интенсивности. В будущей версии сюда можно встроить его личное определение динамики, историю пути и то, как он держит первую встречу с новичком.</p>
+            <div class="leader-actions">
+              <a class="button ghost" href="tel:+79153818260">+7 915 381‑82‑60</a>
+            </div>
+          </article>
+
+          <article class="leader-card glass reveal">
+            <div class="leader-top">
+              <div class="leader-meta">
+                <small>проводник</small>
+                <strong>Денис</strong>
+              </div>
+              <div class="leader-badge">Д</div>
+            </div>
+            <p>Денис — второй стержень поля, через которого практика может быть собрана, сфокусирована и прожита с хорошей внутренней дисциплиной. Здесь также можно раскрыть его интонацию ведения, опыт преподавания и то, что он считает самым важным в этой технике.</p>
+            <div class="leader-actions">
+              <a class="button ghost" href="tel:+79629021622">+7 962 902‑16‑22</a>
+            </div>
+          </article>
+
+          <article class="leader-card glass reveal">
+            <div class="leader-top">
+              <div class="leader-meta">
+                <small>проводник</small>
+                <strong>Ятри</strong>
+              </div>
+              <div class="leader-badge">Я</div>
+            </div>
+            <p>Ятри добавляет в общее пространство своё качество присутствия и свою глубину. На уровне содержания этот блок просит очень живого текста: что для него динамика, зачем он ведёт её много лет и что особенно ценно в этом московском поле.</p>
+            <div class="leader-actions">
+              <a class="button ghost" href="https://vk.com/id235307546" target="_blank" rel="noreferrer">Профиль VK</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section compact">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Что обычно чувствуют люди</span>
+          <h2 class="section-title">Отзывы лучше заменить на реальные, но структура уже готова</h2>
+          <p class="section-copy">Я оставил здесь редактурные заготовки. Их можно быстро заменить живыми цитатами участников, которые действительно ходят в эту группу.</p>
+        </div>
+        <div class="quote-grid">
+          <article class="quote-card glass reveal">
+            <strong>«Я боялся, что это будет слишком интенсивно для меня»</strong>
+            <p>Оказалось, что именно ясная структура, поддержка ведущих и ранний инструктаж сделали вход не пугающим, а наоборот собранным и живым.</p>
+          </article>
+          <article class="quote-card glass reveal">
+            <strong>«После первой практики у меня было ощущение, что я наконец выдохнул»</strong>
+            <p>Тело стало легче, ум — тише, а внутри появилось больше пространства и ощущение настоящего утра, а не автоматического пробуждения.</p>
+          </article>
+          <article class="quote-card glass reveal">
+            <strong>«Серия в 21 день дала совсем другой эффект, чем один раз»</strong>
+            <p>Сначала был яркий опыт. Потом появился ритм. А дальше практика начала работать глубже, спокойнее и точнее.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="section-title">Важные вопросы до первого прихода</h2>
+          <p class="section-copy">Эти ответы снимают основное внутреннее напряжение. В живой публикации их можно уточнить вместе с ведущими и подстроить под их собственный тон.</p>
+        </div>
+
+        <div class="faq-shell reveal">
+          <article class="faq-item open">
+            <button class="faq-btn" aria-expanded="true">
+              <span>Подойдёт ли мне практика, если я никогда не медитировал?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div><p>Да. Это одна из причин, почему важен вводный формат для новичков. Тебе не нужно уже что-то уметь. Достаточно прийти вовремя, услышать инструкцию и идти шаг за шагом вместе с процессом.</p></div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-btn" aria-expanded="false">
+              <span>Что взять с собой?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div><p>Свободную одежду, воду и, желательно, повязку на глаза. Телефон лучше выключить до начала практики, чтобы ничто не тянуло внимание наружу.</p></div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-btn" aria-expanded="false">
+              <span>Можно ли прийти одному?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div><p>Да. Очень многие приходят именно одни. Важно не наличие компании, а готовность честно встретиться с собой. Пространство группы помогает этому раскрыться.</p></div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-btn" aria-expanded="false">
+              <span>Что делать, если мне неловко выражаться?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div><p>Это естественно. Неловкость — часть первого входа. Обычно она смягчается, когда человек перестаёт сравнивать себя с другими, закрывает глаза и начинает слышать своё собственное тело и дыхание.</p></div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-btn" aria-expanded="false">
+              <span>Есть ли ограничения по здоровью?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div><p>Если у тебя есть состояния, которые вызывают сомнения, лучше заранее написать ведущим и уточнить, как корректно подойти к практике именно в твоём случае.</p></div>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-btn" aria-expanded="false">
+              <span>Чем один раз отличается от серии в 21 день?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div><p>Один раз даёт вкус и первое переживание. Последовательная серия постепенно вскрывает более глубокие слои напряжения, привычек и внутренней тишины. Именно поэтому 21 день считается ключевым форматом для знакомства с техникой.</p></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section compact">
+      <div class="container">
+        <div class="contact-grid">
+          <article class="contact-card glass reveal">
+            <strong>VK для записи</strong>
+            <p>Самый прямой путь задать вопрос или записаться на ближайшую практику.</p>
+            <div class="leader-actions"><a class="button primary" href="https://vk.me/oshodinamika" target="_blank" rel="noreferrer">Написать</a></div>
+          </article>
+          <article class="contact-card glass reveal">
+            <strong>Instagram</strong>
+            <p>Актуальные визуальные анонсы, атмосфера поля и дополнительные события.</p>
+            <div class="leader-actions"><a class="button secondary" href="https://www.instagram.com/dynamic_meditation_osho/" target="_blank" rel="noreferrer">Открыть</a></div>
+          </article>
+          <article class="contact-card glass reveal">
+            <strong>История группы</strong>
+            <p>Раньше практика проходила на Маяковке и на Новокузнецкой. Сейчас лендинг собран под точку у Красных Ворот.</p>
+          </article>
+          <article class="contact-card glass reveal">
+            <strong>Для сайта следующей версии</strong>
+            <p>Добавить реальные фото зала, фото ведущих, отзывы участников и точное описание маршрута от метро с визуальными ориентирами.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section compact">
+      <div class="container">
+        <div class="final-cta glass reveal">
+          <div>
+            <span class="eyebrow">Приходи в живой опыт</span>
+            <h2 class="final-title" style="margin-top:16px;">Перестань всё держать внутри. Начни утро иначе.</h2>
+          </div>
+          <div class="final-side">
+            <p class="section-copy">Если тебе нужна в Москве ясная, сильная и живая практика, в которую можно войти без лишнего тумана, этот вход уже открыт. Один час утром может очень много изменить в качестве дня.</p>
+            <div class="hero-actions">
+              <a class="button primary" href="https://vk.me/oshodinamika" target="_blank" rel="noreferrer">Записаться на практику</a>
+              <a class="button secondary" href="tel:+79153818260">Позвонить Виктору</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-shell">
+      <p class="footer-note">Ошо динамическая медитация © | Москва. Этот концепт-лендинг собран как современный одностраничный сайт с фокусом на ясность входа, эстетическую глубину и быстрое действие. Контент о практике, стадиях, расписании и стоимости опирается на предоставленные материалы и открытую актуализацию по адресу у Красных Ворот.</p>
+      <div class="footer-links">
+        <a href="#top">Наверх</a>
+        <a href="https://vk.me/oshodinamika" target="_blank" rel="noreferrer">VK</a>
+        <a href="https://www.instagram.com/dynamic_meditation_osho/" target="_blank" rel="noreferrer">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const stageData = [
+      {
+        eyebrow: 'стадия 1 · дыхание',
+        title: 'Разбудить энергию',
+        text: 'Первый этап нужен не для красивого дыхания, а для тотального включения. Чем живее дыхание, тем быстрее трескается привычная внутренняя броня и внимание начинает возвращаться в тело.',
+        tags: ['хаотично', 'глубоко', 'через нос'],
+        points: [
+          'Не выстраивай дыхание “правильно” — сделай его живым и мощным.',
+          'Фокус в выдохе помогает телу быстрее проснуться и стать интенсивнее.',
+          'Чем меньше контроля, тем быстрее открывается энергия для следующих стадий.'
+        ],
+        visual: `
+          <svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="600" y2="0">
+                <stop stop-color="#FF8B56" stop-opacity="0.18"/>
+                <stop offset="0.5" stop-color="#FFB84D" stop-opacity="0.72"/>
+                <stop offset="1" stop-color="#FF7B49" stop-opacity="0.18"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 148C36 114 63 111 96 141C133 175 161 173 201 136C237 103 272 104 309 135C348 168 385 168 425 129C462 93 495 92 531 120C558 141 576 141 600 126" stroke="url(#g1)" stroke-width="18" stroke-linecap="round"/>
+            <path d="M0 92C41 64 73 69 108 103C143 138 180 136 214 98C248 60 286 58 325 92C364 127 394 131 430 104C470 74 508 68 600 112" stroke="url(#g1)" stroke-width="8" stroke-linecap="round" opacity="0.78"/>
+          </svg>`
+      },
+      {
+        eyebrow: 'стадия 2 · катарсис',
+        title: 'Разрешить выражение',
+        text: 'Здесь не нужно придумывать эмоции. Нужно позволить выйти тому, что уже накоплено. Голос, движение, слёзы, смех, дрожь, звук — всё становится материалом для освобождения.',
+        tags: ['тотально', 'телесно', 'честно'],
+        points: [
+          'Самое важное — не наблюдать себя со стороны и не оценивать выражение.',
+          'Тело знает путь к разрядке лучше ума, если ему не мешать.',
+          'Разрешение обычно приносит не хаос, а большую внутреннюю ясность.'
+        ],
+        visual: `
+          <svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <defs>
+              <radialGradient id="g2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(300 120) rotate(90) scale(120 230)">
+                <stop stop-color="#FFB84D" stop-opacity="0.75"/>
+                <stop offset="1" stop-color="#FF7B49" stop-opacity="0.12"/>
+              </radialGradient>
+            </defs>
+            <path d="M300 24L352 87L432 70L404 149L468 207L380 202L332 218L278 190L198 210L220 143L145 87L226 83L249 24L300 24Z" fill="url(#g2)"/>
+            <circle cx="300" cy="120" r="44" fill="#fff" fill-opacity="0.38"/>
+          </svg>`
+      },
+      {
+        eyebrow: 'стадия 3 · ХУ',
+        title: 'Собрать энергию в центр',
+        text: 'Прыжки с мантрой переводят рассеянную энергию в более вертикальное, упругое и собранное состояние. Это стадия огня, ритма и концентрации.',
+        tags: ['прыжки', 'ритм', 'центр'],
+        points: [
+          'Звук ХУ идёт вниз, ударяя в центр таза и пробуждая внутренний стержень.',
+          'Ритм помогает выйти из личной истории и войти в единый поток действия.',
+          'Это стадия силы, но сила здесь рождается из тотальности, а не из напряжения.'
+        ],
+        visual: `
+          <svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <defs>
+              <linearGradient id="g3" x1="300" y1="30" x2="300" y2="215" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFB84D" stop-opacity="0.12"/>
+                <stop offset=".4" stop-color="#FF8B56" stop-opacity="0.6"/>
+                <stop offset="1" stop-color="#FF7B49" stop-opacity="0.12"/>
+              </linearGradient>
+            </defs>
+            <rect x="280" y="20" width="40" height="200" rx="20" fill="url(#g3)"/>
+            <circle cx="300" cy="120" r="86" stroke="#FFB84D" stroke-opacity="0.28" stroke-width="10"/>
+            <circle cx="300" cy="120" r="42" fill="#fff" fill-opacity="0.3"/>
+          </svg>`
+      },
+      {
+        eyebrow: 'стадия 4 · стоп',
+        title: 'Увидеть всё как есть',
+        text: 'Когда звучит стоп, всё замирает. Именно здесь может открыться вкус чистого наблюдения. Тело неподвижно, энергия ещё звучит внутри, а внимание становится чрезвычайно ясным.',
+        tags: ['неподвижность', 'свидетельствование', 'пик'],
+        points: [
+          'Не поправляй позу, даже если неудобно — наблюдай всё, что разворачивается внутри.',
+          'В этой неподвижности начинают проступать очень тонкие уровни осознанности.',
+          'Остановка после интенсивности часто даёт самый глубокий внутренний сдвиг.'
+        ],
+        visual: `
+          <svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <defs>
+              <radialGradient id="g4" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(300 120) rotate(90) scale(90 180)">
+                <stop stop-color="#FFFFFF" stop-opacity="0.82"/>
+                <stop offset="0.55" stop-color="#FFD9B8" stop-opacity="0.4"/>
+                <stop offset="1" stop-color="#FF7B49" stop-opacity="0.08"/>
+              </radialGradient>
+            </defs>
+            <circle cx="300" cy="120" r="90" fill="url(#g4)"/>
+            <circle cx="300" cy="120" r="38" stroke="#FFB84D" stroke-opacity="0.38" stroke-width="4"/>
+          </svg>`
+      },
+      {
+        eyebrow: 'стадия 5 · празднование',
+        title: 'Интегрировать через танец',
+        text: 'Завершение не просто “приятное”. Это момент, когда жизнь возвращается в тело уже после освобождения и свидетельствования. Танец закрепляет целостность и благодарность.',
+        tags: ['танец', 'радость', 'интеграция'],
+        points: [
+          'Празднование завершает дугу и помогает энергии лечь естественно, без резкого обрыва.',
+          'Это стадия не исполнения, а настоящего разрешения жизни течь свободно.',
+          'Чем искреннее радость, тем глубже практика интегрируется в день.'
+        ],
+        visual: `
+          <svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <defs>
+              <linearGradient id="g5" x1="40" y1="0" x2="560" y2="240" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FF8B56" stop-opacity="0.18"/>
+                <stop offset="0.5" stop-color="#FFB84D" stop-opacity="0.74"/>
+                <stop offset="1" stop-color="#FFD9B8" stop-opacity="0.22"/>
+              </linearGradient>
+            </defs>
+            <path d="M70 170C115 135 135 112 178 86C216 63 255 55 291 76C333 101 330 150 378 168C433 189 489 151 530 90" stroke="url(#g5)" stroke-width="16" stroke-linecap="round"/>
+            <path d="M120 190C175 156 210 125 247 123C287 121 315 157 355 168C402 181 446 172 492 136" stroke="url(#g5)" stroke-width="8" stroke-linecap="round" opacity="0.7"/>
+          </svg>`
+      }
+    ];
+
+    const stageCards = document.querySelectorAll('.stage-card');
+    const detailEyebrow = document.getElementById('detailEyebrow');
+    const detailTitle = document.getElementById('detailTitle');
+    const detailText = document.getElementById('detailText');
+    const detailMeta = document.getElementById('detailMeta');
+    const detailList = document.getElementById('detailList');
+    const stageVisual = document.getElementById('stageVisual');
+
+    function renderStage(index) {
+      const item = stageData[index];
+      detailEyebrow.textContent = item.eyebrow;
+      detailTitle.textContent = item.title;
+      detailText.textContent = item.text;
+      detailMeta.innerHTML = item.tags.map(tag => `<span class="pill">${tag}</span>`).join('');
+      detailList.innerHTML = item.points.map(point => `<li>${point}</li>`).join('');
+      stageVisual.innerHTML = item.visual;
+      stageCards.forEach((card, cardIndex) => card.classList.toggle('active', cardIndex === index));
+    }
+
+    stageCards.forEach(card => {
+      card.addEventListener('click', () => renderStage(Number(card.dataset.stage)));
+      card.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          renderStage(Number(card.dataset.stage));
+        }
+      });
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+    });
+    renderStage(0);
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: .14 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      const button = item.querySelector('.faq-btn');
+      button.addEventListener('click', () => {
+        const open = item.classList.contains('open');
+        faqItems.forEach(other => {
+          other.classList.remove('open');
+          other.querySelector('.faq-btn')?.setAttribute('aria-expanded', 'false');
+        });
+        if (!open) {
+          item.classList.add('open');
+          button.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    const progress = document.querySelector('.progress');
+    const updateProgress = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const width = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progress.style.width = `${width}%`;
+    };
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+
+    const cursorGlow = document.querySelector('.cursor-glow');
+    let pointerTimer;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReducedMotion) {
+      window.addEventListener('pointermove', (event) => {
+        cursorGlow.style.left = `${event.clientX}px`;
+        cursorGlow.style.top = `${event.clientY}px`;
+        cursorGlow.style.opacity = '.88';
+        clearTimeout(pointerTimer);
+        pointerTimer = setTimeout(() => cursorGlow.style.opacity = '.46', 1400);
+      }, { passive: true });
+    } else {
+      cursorGlow.style.display = 'none';
+    }
+
+    const rotatingWords = document.querySelectorAll('.rotating-word');
+    rotatingWords.forEach(block => {
+      const words = Array.from(block.querySelectorAll('span'));
+      let current = 0;
+      setInterval(() => {
+        words[current].classList.remove('active');
+        current = (current + 1) % words.length;
+        words[current].classList.add('active');
+      }, 1800);
+    });
+
+    const sections = Array.from(document.querySelectorAll('main section[id]'));
+    const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+    const highlight = () => {
+      const middle = window.scrollY + window.innerHeight * .33;
+      let activeId = '';
+      sections.forEach(section => {
+        const top = section.offsetTop;
+        const bottom = top + section.offsetHeight;
+        if (middle >= top && middle < bottom) activeId = section.id;
+      });
+      navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`));
+    };
+    highlight();
+    window.addEventListener('scroll', highlight, { passive: true });
+
+    const mobileMenu = document.getElementById('mobileMenu');
+    const navLinksWrap = document.getElementById('navLinks');
+    mobileMenu.addEventListener('click', () => {
+      const open = navLinksWrap.classList.toggle('open');
+      mobileMenu.classList.toggle('open', open);
+      mobileMenu.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinksWrap.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        mobileMenu.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+</body>
+</html>
